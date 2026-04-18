@@ -1,0 +1,23 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Thêm stub_status cho nginx-exporter
+    location /stub_status {
+        stub_status;
+        allow 172.18.0.0/16;  # Chỉ cho phép Docker network
+        deny all;
+    }
+    
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /blog/ {
+        alias /usr/share/nginx/html/blog/;
+        index index.html;
+        autoindex off;
+    }
+}

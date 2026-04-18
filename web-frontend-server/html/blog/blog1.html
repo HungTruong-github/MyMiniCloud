@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tư duy phản biện trong thế kỷ 21 – MyMiniCloud Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1b2d; --teal: #0d9488; --teal-light: #14b8a6;
+      --cream: #fdf8f3; --text: #1e293b; --muted: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+    nav { background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 60px; }
+    .nav-brand { color: #fff; font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+    nav a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
+    nav a:hover { color: var(--teal-light); }
+    .back-btn { background: rgba(13,148,136,.2); color: var(--teal-light) !important; padding: 8px 18px; border-radius: 8px; font-size: 0.82rem !important; }
+
+    .hero-banner {
+      height: 340px;
+      background: linear-gradient(135deg, #0f2744 0%, #0d4f6b 50%, #0a3d62 100%);
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .hero-banner::before {
+      content: '🧪'; font-size: 8rem; opacity: .12;
+      position: absolute; right: 10%; top: 50%; transform: translateY(-50%);
+    }
+    .hero-banner .tag { background: rgba(13,148,136,.25); color: var(--teal-light); padding: 5px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+    .hero-banner h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3.5vw, 2.6rem); color: #fff; text-align: center; max-width: 700px; line-height: 1.3; padding: 0 24px; }
+    .hero-banner .meta { color: #94a3b8; font-size: 0.85rem; margin-top: 16px; }
+
+    article { max-width: 740px; margin: 0 auto; padding: 56px 24px 80px; }
+    .lead { font-size: 1.15rem; color: #334155; line-height: 1.8; margin-bottom: 36px; font-style: italic; border-left: 3px solid var(--teal); padding-left: 20px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin: 40px 0 14px; color: var(--navy); }
+    p { line-height: 1.85; margin-bottom: 18px; font-size: 0.97rem; color: #334155; }
+    .highlight-box { background: linear-gradient(135deg, #e0f7f4, #ccfbf1); border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 28px 0; }
+    .highlight-box p { margin: 0; font-weight: 500; color: #0f4c45; }
+    .steps { display: grid; gap: 16px; margin: 24px 0; }
+    .step { display: flex; gap: 16px; align-items: flex-start; background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .step-num { background: var(--teal); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+    .step-text strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+    .step-text p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+    .img-block { background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-radius: 16px; height: 220px; display: flex; align-items: center; justify-content: center; font-size: 5rem; margin: 32px 0; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #fff; padding: 13px 28px; border-radius: 10px; text-decoration: none; font-size: 0.9rem; font-weight: 500; margin-top: 40px; transition: background .2s; }
+    .back-link:hover { background: #1e3a5f; }
+    footer { background: var(--navy); color: #64748b; text-align: center; padding: 24px; font-size: 0.83rem; }
+    footer span { color: var(--teal-light); }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">MyMiniCloud</div>
+  <a href="../index.html" class="back-btn">← Quay về trang chủ</a>
+</nav>
+
+<div class="hero-banner">
+  <div class="tag">🔬 Khoa học</div>
+  <h1>Tư duy phản biện trong thế kỷ 21</h1>
+  <div class="meta">📅 10/04/2025 · ⏱ 5 phút đọc · ✍️ MiniCloud Team</div>
+</div>
+
+<article>
+  <p class="lead">Trong kỷ nguyên thông tin bùng nổ, khả năng phân tích và đặt câu hỏi đúng là kỹ năng sống còn. Tư duy phản biện không phải là chỉ trích mọi thứ — mà là biết cách suy xét có hệ thống.</p>
+
+  <h2>Tư duy phản biện là gì?</h2>
+  <p>Tư duy phản biện (critical thinking) là quá trình phân tích thông tin một cách có chủ động, nhất quán và có kỹ năng — nhằm đưa ra kết luận chính xác nhất có thể. Đây không phải là kỹ năng bẩm sinh mà là thứ có thể học và rèn luyện được.</p>
+  <p>Theo nghiên cứu của Đại học Stanford, người có tư duy phản biện mạnh thường đưa ra quyết định tốt hơn 37% so với người chỉ dựa vào trực giác trong các tình huống phức tạp.</p>
+
+  <div class="img-block">🧠</div>
+
+  <h2>4 bước rèn luyện tư duy phản biện</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <strong>Xác định nguồn thông tin</strong>
+        <p>Trước khi tin vào bất kỳ điều gì, hãy hỏi: "Ai nói điều này? Họ có lợi ích gì không?"</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <strong>Tìm bằng chứng đối lập</strong>
+        <p>Chủ động tìm kiếm những quan điểm phản bác. Nếu không có ai phản đối, hãy nghi ngờ.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <strong>Phân tích thiên kiến cá nhân</strong>
+        <p>Chúng ta thường chấp nhận thông tin phù hợp với niềm tin sẵn có. Hãy nhận ra điều đó.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">
+        <strong>Đưa ra kết luận tạm thời</strong>
+        <p>Không có kết luận nào là vĩnh cửu. Sẵn sàng cập nhật khi có thêm bằng chứng mới.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Ứng dụng thực tế</h2>
+  <p>Tư duy phản biện đặc biệt hữu ích khi đọc tin tức, mua sắm online, hay nghe lời khuyên tài chính. Thay vì chấp nhận ngay, hãy hỏi: "Bằng chứng là gì? Có cách giải thích nào khác không?"</p>
+
+  <div class="highlight-box">
+    <p>💡 Luyện tập hàng ngày: Mỗi khi đọc một tiêu đề gây sốc, hãy dừng lại 10 giây và tự hỏi "Tôi có thực sự biết điều này là sự thật không?"</p>
+  </div>
+
+  <h2>Kết luận</h2>
+  <p>Tư duy phản biện là nền tảng của khoa học và cũng là vũ khí bảo vệ chúng ta trước thông tin sai lệch. Không cần trở thành nhà khoa học — chỉ cần đặt câu hỏi đúng là đủ để tạo ra sự khác biệt lớn trong cuộc sống.</p>
+
+  <a href="../index.html" class="back-link">← Quay về trang chủ</a>
+</article>
+
+<footer>© 2025 <span>MyMiniCloud Blog</span> · Nginx Static Hosting</footer>
+</body>
+</html>

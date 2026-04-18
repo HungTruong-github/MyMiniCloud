@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Student CRUD - MyMiniCloud</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#16a34a;--green-dark:#166534;--green-light:#dcfce7;--green-mid:#bbf7d0;
+  --red:#dc2626;--red-light:#fee2e2;--blue:#2563eb;--blue-light:#dbeafe;
+  --yellow:#d97706;--yellow-light:#fef3c7;
+  --bg:#f0fdf4;--white:#fff;--border:#dcfce7;--text:#1e293b;--muted:#64748b;--radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;color:var(--text)}
+
+nav{background:var(--green-dark);padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{color:#fff;font-weight:700;font-size:1.05rem}
+.nav-sub{color:#86efac;font-size:.82rem}
+
+.page{max-width:1100px;margin:0 auto;padding:36px 24px}
+.page-title{font-size:1.5rem;font-weight:700;color:var(--green-dark);margin-bottom:6px}
+.page-sub{color:var(--muted);font-size:.88rem;margin-bottom:28px}
+
+.alert{padding:12px 18px;border-radius:var(--radius);font-size:.88rem;font-weight:500;margin-bottom:20px;display:none}
+.alert.show{display:block}
+.alert.success{background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid)}
+.alert.error{background:var(--red-light);color:var(--red);border:1px solid #fecaca}
+
+.card{background:var(--white);border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.07);overflow:hidden;margin-bottom:28px}
+.card-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-weight:600;font-size:.95rem;color:var(--green-dark)}
+.card-body{padding:24px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.4fr auto;gap:12px;align-items:end}
+.form-group{display:flex;flex-direction:column;gap:5px}
+label{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+input,select{border:1.5px solid #d1fae5;border-radius:8px;padding:9px 13px;font-size:.88rem;font-family:inherit;color:var(--text);outline:none;transition:border .2s,box-shadow .2s;background:#fff}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+input.err,select.err{border-color:var(--red)!important}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .18s;white-space:nowrap}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#15803d;transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,163,74,.35)}
+.btn-sm{padding:6px 13px;font-size:.78rem}
+.btn-edit{background:var(--yellow-light);color:var(--yellow);border:1px solid #fde68a}
+.btn-edit:hover{background:#fde68a}
+.btn-del{background:var(--red-light);color:var(--red);border:1px solid #fecaca}
+.btn-del:hover{background:#fecaca}
+.btn-cancel{background:#f1f5f9;color:var(--muted);border:1px solid #e2e8f0}
+.btn-save{background:var(--green);color:#fff}
+.btn-save:hover{background:#15803d}
+.btn-outline{background:none;border:1px solid var(--green);color:var(--green)}
+.btn-outline:hover{background:var(--green-light)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat{background:var(--white);border-radius:var(--radius);padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-left:4px solid var(--green)}
+.stat-num{font-size:1.6rem;font-weight:700;color:var(--green-dark)}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--green)}
+thead th{color:#fff;font-weight:600;font-size:.82rem;padding:13px 18px;text-align:left;letter-spacing:.3px}
+tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+tbody tr:last-child{border:none}
+tbody tr:hover:not(.edit-row){background:#f0fdf4}
+tbody td{padding:12px 18px;font-size:.88rem;vertical-align:middle}
+.row-num{color:#9ca3af;font-weight:600;width:40px;text-align:center}
+.sid{font-family:monospace;font-weight:700;color:var(--green)}
+.dob-cell{color:var(--muted);font-size:.83rem}
+.major-badge{display:inline-block;background:var(--green-light);color:var(--green-dark);padding:3px 11px;border-radius:20px;font-size:.76rem;font-weight:500}
+.actions{display:flex;gap:6px}
+
+.edit-row td{background:#fffbeb!important;padding:8px 18px}
+.edit-row input,.edit-row select{padding:7px 10px;font-size:.83rem;width:100%;margin:0}
+
+.footer-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-top:1px solid var(--border);background:#fafffe}
+.footer-info{font-size:.78rem;color:var(--muted)}
+.db-badge{background:var(--green-light);color:var(--green-dark);font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:20px}
+
+.sql-panel{background:#0f172a;border-radius:var(--radius);padding:0;overflow:hidden;margin-bottom:20px;display:none}
+.sql-panel.show{display:block}
+.sql-panel-header{padding:10px 16px;background:#1e293b;display:flex;justify-content:space-between;align-items:center}
+.sql-panel-title{color:#7dd3fc;font-size:.8rem;font-weight:600;font-family:monospace}
+.sql-clear{background:none;border:none;color:#64748b;font-size:.75rem;cursor:pointer;font-family:inherit}
+.sql-clear:hover{color:#94a3b8}
+.sql-body{padding:12px 16px;max-height:180px;overflow-y:auto}
+.sql-line{padding:4px 0;border-bottom:1px solid #1e293b;font-family:monospace;font-size:.8rem;color:#e2e8f0}
+.sql-line:last-child{border:none}
+.kw{color:#7dd3fc}.val{color:#fbbf24}.op{color:#f472b6}
+
+.empty-row td{text-align:center;padding:36px;color:var(--muted);font-style:italic}
+.loading-row td{text-align:center;padding:24px;color:var(--muted)}
+.toggle-sql{background:none;border:1px solid #334155;color:#94a3b8;padding:5px 12px;border-radius:6px;font-size:.75rem;cursor:pointer;font-family:inherit}
+.toggle-sql:hover{background:#1e293b;color:#cbd5e1}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">MyMiniCloud <span style="color:#86efac;font-weight:400">/ Student Manager</span></div>
+  <span class="nav-sub">Flask ↔ MariaDB · studentdb · CRUD</span>
+</nav>
+
+<div class="page">
+  <div class="page-title">Quản lý Sinh viên</div>
+  <div class="page-sub">Kết nối trực tiếp Flask → MariaDB container &nbsp;·&nbsp; Thực hành CRUD (Create / Read / Update / Delete)</div>
+
+  <div id="alert" class="alert"></div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="s-total">–</div><div class="stat-label">Tổng sinh viên</div></div>
+    <div class="stat" style="border-color:#2563eb"><div class="stat-num" style="color:#1d4ed8" id="s-majors">–</div><div class="stat-label">Chuyên ngành</div></div>
+    <div class="stat" style="border-color:#d97706"><div class="stat-num" style="color:#92400e" id="s-last">–</div><div class="stat-label">Thêm gần nhất</div></div>
+    <div class="stat" style="border-color:#7c3aed"><div class="stat-num" style="color:#5b21b6" id="s-first">–</div><div class="stat-label">Sinh viên đầu tiên</div></div>
+  </div>
+
+  <!-- ADD FORM -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">➕ Thêm sinh viên mới &nbsp;<span style="color:var(--muted);font-weight:400;font-size:.8rem">(INSERT INTO students ...)</span></span>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Student ID</label>
+          <input id="f-sid" type="text" placeholder="SV006"/>
+        </div>
+        <div class="form-group">
+          <label>Họ và tên</label>
+          <input id="f-name" type="text" placeholder="Nguyen Van X"/>
+        </div>
+        <div class="form-group">
+          <label>Ngày sinh</label>
+          <input id="f-dob" type="date"/>
+        </div>
+        <div class="form-group">
+          <label>Chuyên ngành</label>
+          <select id="f-major">
+            <option value="">-- Chọn --</option>
+            <option>Computer Science</option>
+            <option>Data Science</option>
+            <option>Cybersecurity</option>
+            <option>Software Engineering</option>
+            <option>Information Systems</option>
+            <option>Artificial Intelligence</option>
+            <option>Network Engineering</option>
+          </select>
+        </div>
+        <button class="btn btn-green" onclick="createStudent()">＋ Thêm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SQL LOG -->
+  <div id="sql-panel" class="sql-panel">
+    <div class="sql-panel-header">
+      <span class="sql-panel-title">▶ SQL Query Log</span>
+      <button class="sql-clear" onclick="clearLog()">Xóa log</button>
+    </div>
+    <div class="sql-body" id="sql-body"></div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📋 Danh sách sinh viên &nbsp;<span style="color:var(--muted);font-weight:400;font-size:.8rem">(SELECT * FROM students)</span></span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="toggle-sql" onclick="toggleSQL()">🖥 SQL Log</button>
+        <button class="btn btn-outline btn-sm" onclick="loadStudents()">🔄 Refresh</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="row-num">#</th><th>Student ID</th><th>Họ và tên</th><th>Ngày sinh</th><th>Chuyên ngành</th><th>Thao tác</th></tr>
+      </thead>
+      <tbody id="tbody">
+        <tr class="loading-row"><td colspan="6">⏳ Đang tải dữ liệu...</td></tr>
+      </tbody>
+    </table>
+    <div class="footer-bar">
+      <span class="footer-info" id="footer-info">Đang kết nối MariaDB...</span>
+      <span class="db-badge" id="db-status">⏳ Connecting...</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── BASE URL: luon relative, hoat dong ca khi goi truc tiep :8085 lan qua proxy :80/api/ ───
+function apiURL(path) {
+  // Lay pathname hien tai, vi du: /api/students-crud
+  // Strip phan cuoi (students-crud) de lay prefix: /api/
+  const base = window.location.pathname.replace(/\/[^\/]*$/, '/');
+  return base + path;
+}
+
+let students = [];
+let editingId = null;
+let sqlLog = [];
+
+const MAJORS = [
+  'Computer Science','Data Science','Cybersecurity',
+  'Software Engineering','Information Systems',
+  'Artificial Intelligence','Network Engineering'
+];
+
+// ─── ALERT ───────────────────────────────────────────────────────────────────
+function showAlert(msg, type='success') {
+  const el = document.getElementById('alert');
+  el.className = 'alert show ' + type;
+  el.innerHTML = msg;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+// ─── SQL LOG ──────────────────────────────────────────────────────────────────
+function addSQL(sql) {
+  sqlLog.unshift(sql);
+  if (sqlLog.length > 30) sqlLog.pop();
+  const body = document.getElementById('sql-body');
+  body.innerHTML = sqlLog.map(s => `<div class="sql-line">${hlSQL(s)}</div>`).join('');
+  // Auto show panel khi co SQL moi
+  document.getElementById('sql-panel').classList.add('show');
+}
+
+function hlSQL(s) {
+  return s
+    .replace(/\b(SELECT|INSERT INTO|UPDATE|DELETE FROM|SET|VALUES|WHERE|FROM|ORDER BY|AND|INTO)\b/g,
+      '<span class="kw">$1</span>')
+    .replace(/'([^']*)'/g, "<span class=\"val\">'$1'</span>")
+    .replace(/=|,/g, '<span class="op">$&</span>');
+}
+
+function toggleSQL() {
+  document.getElementById('sql-panel').classList.toggle('show');
+}
+
+function clearLog() {
+  sqlLog = [];
+  document.getElementById('sql-body').innerHTML = '';
+}
+
+// ─── STATS ────────────────────────────────────────────────────────────────────
+function updateStats(data) {
+  document.getElementById('s-total').textContent  = data.length;
+  document.getElementById('s-majors').textContent = new Set(data.map(s => s.major)).size;
+  document.getElementById('s-last').textContent   = data.length ? data[data.length-1].student_id : '–';
+  document.getElementById('s-first').textContent  = data.length ? data[0].student_id : '–';
+}
+
+// ─── LOAD / READ ──────────────────────────────────────────────────────────────
+async function loadStudents() {
+  document.getElementById('tbody').innerHTML =
+    '<tr class="loading-row"><td colspan="6">⏳ Đang tải...</td></tr>';
+  try {
+    const res = await fetch(apiURL('students-db-json'));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    students = await res.json();
+    if (students.error) throw new Error(students.error);
+
+    addSQL('SELECT * FROM students ORDER BY id;');
+    renderTable();
+    updateStats(students);
+
+    const n = students.length;
+    document.getElementById('footer-info').textContent =
+      `${n} bản ghi · studentdb · MariaDB`;
+    document.getElementById('db-status').textContent = '✅ Connected';
+    document.getElementById('db-status').style.background = '#dcfce7';
+    document.getElementById('db-status').style.color = '#166534';
+  } catch(e) {
+    document.getElementById('tbody').innerHTML =
+      `<tr class="empty-row"><td colspan="6">❌ Lỗi kết nối: ${e.message}</td></tr>`;
+    document.getElementById('db-status').textContent = '❌ DB Error';
+    document.getElementById('db-status').style.background = '#fee2e2';
+    document.getElementById('db-status').style.color = '#991b1b';
+    showAlert('❌ Không kết nối được MariaDB: ' + e.message, 'error');
+  }
+}
+
+// ─── RENDER TABLE ─────────────────────────────────────────────────────────────
+function renderTable() {
+  const tbody = document.getElementById('tbody');
+  if (!students.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có dữ liệu</td></tr>';
+    return;
+  }
+  tbody.innerHTML = students.map((s, i) => `
+    <tr id="row-${s.id}">
+      <td class="row-num">${i+1}</td>
+      <td class="sid">${s.student_id}</td>
+      <td>${s.fullname}</td>
+      <td class="dob-cell">${s.dob}</td>
+      <td><span class="major-badge">${s.major}</span></td>
+      <td class="actions">
+        <button class="btn btn-edit btn-sm" onclick="startEdit(${s.id})">✏️ Sửa</button>
+        <button class="btn btn-del  btn-sm" onclick="deleteStudent(${s.id},'${s.fullname.replace(/'/g,"\\'")}')">🗑️ Xóa</button>
+      </td>
+    </tr>`).join('');
+}
+
+// ─── CREATE ───────────────────────────────────────────────────────────────────
+async function createStudent() {
+  const sid   = document.getElementById('f-sid').value.trim();
+  const name  = document.getElementById('f-name').value.trim();
+  const dob   = document.getElementById('f-dob').value;
+  const major = document.getElementById('f-major').value;
+
+  // Validation
+  let ok = true;
+  ['f-sid','f-name','f-dob','f-major'].forEach(id => {
+    document.getElementById(id).classList.remove('err');
+  });
+  if (!sid)   { document.getElementById('f-sid').classList.add('err');   ok=false; }
+  if (!name)  { document.getElementById('f-name').classList.add('err');  ok=false; }
+  if (!dob)   { document.getElementById('f-dob').classList.add('err');   ok=false; }
+  if (!major) { document.getElementById('f-major').classList.add('err'); ok=false; }
+  if (!ok) { showAlert('⚠️ Vui lòng điền đầy đủ thông tin!', 'error'); return; }
+
+  try {
+    const res = await fetch(apiURL('students-db'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ student_id: sid, fullname: name, dob, major })
+    });
+    const data = await res.json();
+    if (!res.ok) { showAlert('❌ ' + (data.error || 'Lỗi thêm mới'), 'error'); return; }
+
+    addSQL(`INSERT INTO students (student_id, fullname, dob, major) VALUES ('${sid}', '${name}', '${dob}', '${major}');`);
+    showAlert(`✅ Đã thêm: <strong>${name}</strong> (ID: ${data.id})`);
+
+    // Clear form
+    document.getElementById('f-sid').value   = '';
+    document.getElementById('f-name').value  = '';
+    document.getElementById('f-dob').value   = '';
+    document.getElementById('f-major').value = '';
+
+    loadStudents();
+  } catch(e) { showAlert('❌ ' + e.message, 'error'); }
+}
+
+// ─── EDIT (inline) ────────────────────────────────────────────────────────────
+function startEdit(id) {
+  if (editingId !== null) cancelEdit();
+  editingId = id;
+  const s = students.find(x => x.id === id);
+  const idx = students.findIndex(x => x.id === id) + 1;
+  const row = document.getElementById('row-'+id);
+
+  const opts = MAJORS.map(m =>
+    `<option value="${m}" ${m===s.major?'selected':''}>${m}</option>`).join('');
+
+  row.outerHTML = `
+  <tr class="edit-row" id="row-${id}">
+    <td class="row-num">${idx}</td>
+    <td><input id="e-sid"   value="${s.student_id}"/></td>
+    <td><input id="e-name"  value="${s.fullname}"/></td>
+    <td><input id="e-dob"   type="date" value="${s.dob}"/></td>
+    <td><select id="e-major">${opts}</select></td>
+    <td class="actions">
+      <button class="btn btn-save   btn-sm" onclick="saveEdit(${id})">💾 Lưu</button>
+      <button class="btn btn-cancel btn-sm" onclick="cancelEdit()">✕ Hủy</button>
+    </td>
+  </tr>`;
+
+  document.getElementById('e-sid').focus();
+}
+
+function cancelEdit() {
+  editingId = null;
+  renderTable();
+}
+
+async function saveEdit(id) {
+  const sid   = document.getElementById('e-sid').value.trim();
+  const name  = document.getElementById('e-name').value.trim();
+  const dob   = document.getElementById('e-dob').value;
+  const major = document.getElementById('e-major').value;
+
+  if (!sid||!name||!dob||!major) {
+    showAlert('⚠️ Vui lòng điền đầy đủ!', 'error'); return;
+  }
+
+  try {
+    const res = await fetch(apiURL(`students-db/${id}`), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ student_id: sid, fullname: name, dob, major })
+    });
+    const data = await res.json();
+    if (!res.ok) { showAlert('❌ ' + (data.error || 'Lỗi cập nhật'), 'error'); return; }
+
+    addSQL(`UPDATE students SET student_id='${sid}', fullname='${name}', dob='${dob}', major='${major}' WHERE id=${id};`);
+    showAlert(`✅ Đã cập nhật: <strong>${name}</strong>`);
+    editingId = null;
+    loadStudents();
+  } catch(e) { showAlert('❌ ' + e.message, 'error'); }
+}
+
+// ─── DELETE ───────────────────────────────────────────────────────────────────
+async function deleteStudent(id, name) {
+  if (!confirm(`Xác nhận xóa sinh viên:\n"${name}" ?`)) return;
+  try {
+    const res = await fetch(apiURL(`students-db/${id}`), { method: 'DELETE' });
+    const data = await res.json();
+    if (!res.ok) { showAlert('❌ ' + (data.error || 'Lỗi xóa'), 'error'); return; }
+
+    addSQL(`DELETE FROM students WHERE id=${id};  -- ${name}`);
+    showAlert(`🗑️ Đã xóa: <strong>${name}</strong>`);
+    loadStudents();
+  } catch(e) { showAlert('❌ ' + e.message, 'error'); }
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadStudents();
+</script>
+</body>
+</html>

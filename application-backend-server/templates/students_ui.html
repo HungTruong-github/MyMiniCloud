@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+  <meta charset="UTF-8"/>
+  <title>Danh sach sinh vien (JSON)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#f0f4ff;padding:48px 24px}
+    .container{max-width:860px;margin:0 auto}
+    h1{font-size:1.6rem;font-weight:700;color:#1d4ed8;margin-bottom:24px}
+    .card{background:#fff;border-radius:14px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden}
+    table{width:100%;border-collapse:collapse}
+    thead tr{background:#2563eb}
+    thead th{color:#fff;font-weight:600;font-size:.88rem;padding:14px 20px;text-align:left}
+    tbody tr{border-bottom:1px solid #e2e8f0}
+    tbody tr:hover{background:#eff6ff}
+    tbody td{padding:13px 20px;font-size:.9rem;color:#334155}
+    .badge{display:inline-block;background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:20px;font-size:.78rem}
+    .footer-info{margin-top:14px;font-size:.78rem;color:#94a3b8;text-align:right}
+  </style>
+</head><body>
+<div class="container">
+  <h1>Danh sach sinh vien (JSON)</h1>
+  <div class="card"><table>
+    <thead><tr><th>ID</th><th>Name</th><th>Major</th><th>GPA</th></tr></thead>
+    <tbody>{% for s in students %}<tr>
+      <td>{{s.id}}</td><td>{{s.name}}</td>
+      <td><span class="badge">{{s.major}}</span></td><td>{{s.gpa}}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="footer-info">{{students|length}} sinh vien</div>
+</div></body></html>

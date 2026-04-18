@@ -1,0 +1,26 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  # ── 1. Node Exporter — CPU/RAM/Disk cua host ────────────────────────────────
+  - job_name: 'node'
+    static_configs:
+      - targets: ['monitoring-node-exporter-server:9100']
+
+    # ── 2. Web Frontend Server (Nginx via nginx-exporter) ──────────────────────
+  - job_name: 'web'
+    static_configs:
+      - targets: ['nginx-exporter:9113']
+
+  # ── 3. Application Backend (Flask) ──────────────────────────────────────────
+  - job_name: 'app'
+    static_configs:
+      - targets: ['application-backend-server:8081']
+    metrics_path: /metrics
+
+  # ── 4. Prometheus tu giam sat chinh no ──────────────────────────────────────
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['monitoring-prometheus-server:9090']

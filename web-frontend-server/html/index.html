@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyMiniCloud Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1b2d;
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --cream: #fdf8f3;
+      --sand: #f5ede0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+      --radius: 16px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* NAV */
+    nav {
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 60px;
+    }
+    .nav-brand { color: #fff; font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal-light); }
+    .nav-cta { background: var(--teal); color: #fff; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: background .2s; }
+    .nav-cta:hover { background: var(--teal-light); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f1b2d 0%, #1e3a5f 60%, #0f2a3d 100%);
+      padding: 72px 48px;
+      display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center;
+      overflow: hidden; position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; right: 0; top: 0; bottom: 0; width: 420px;
+      background: radial-gradient(circle at 60% 40%, rgba(13,148,136,.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag { display: inline-block; background: rgba(13,148,136,.2); color: var(--teal-light); padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: #fff; line-height: 1.2; margin-bottom: 16px; }
+    .hero h1 span { color: var(--teal-light); }
+    .hero p { color: #94a3b8; font-size: 1rem; line-height: 1.7; max-width: 480px; margin-bottom: 28px; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .badge { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: #cbd5e1; padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; }
+    .btn-primary { display: inline-block; background: var(--teal); color: #fff; padding: 13px 32px; border-radius: 10px; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: all .2s; }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13,148,136,.4); }
+    .hero-image { position: relative; z-index: 1; border-radius: var(--radius); overflow: hidden; height: 280px; background: linear-gradient(135deg, #0d4f4a, #1a6b65); display: flex; align-items: center; justify-content: center; }
+    .hero-image-placeholder { font-size: 5rem; }
+
+    /* SECTION */
+    .section { padding: 64px 48px; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 36px; font-size: 0.95rem; }
+
+    /* CATEGORY CARDS */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .cat-card { border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s; cursor: pointer; }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,.13); }
+    .cat-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+    .cat-thumb.science { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+    .cat-thumb.travel { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+    .cat-thumb.food { background: linear-gradient(135deg, #fee2e2, #fecaca); }
+    .cat-body { padding: 20px; }
+    .cat-tag { display: inline-block; font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+    .tag-science { background: #dbeafe; color: #1d4ed8; }
+    .tag-travel { background: #d1fae5; color: #065f46; }
+    .tag-food { background: #fee2e2; color: #991b1b; }
+    .cat-body h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 8px; }
+    .cat-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+    .cat-links { display: flex; gap: 10px; }
+    .cat-links a { font-size: 0.8rem; color: var(--teal); font-weight: 500; text-decoration: none; border: 1px solid var(--teal); padding: 5px 14px; border-radius: 6px; transition: all .2s; }
+    .cat-links a:hover { background: var(--teal); color: #fff; }
+
+    /* FEATURED POSTS */
+    .posts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .post-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,.07); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+    .post-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+    .post-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .post-thumb.p1 { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .post-thumb.p2 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .post-thumb.p3 { background: linear-gradient(135deg, #f0fdf4, #bbf7d0); }
+    .post-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .post-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
+    .post-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 10px; }
+    .post-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .read-more { display: inline-block; margin-top: 16px; color: var(--teal); font-weight: 500; font-size: 0.85rem; text-decoration: none; }
+    .read-more:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: #64748b; text-align: center; padding: 28px; font-size: 0.85rem; margin-top: 48px; }
+    footer span { color: var(--teal-light); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">MyMiniCloud</div>
+  <div class="nav-links">
+    <a href="#">Đọc ngay</a>
+    <a href="#">Khám phá</a>
+    <a href="#">Liên hệ</a>
+  </div>
+  <a href="#posts" class="nav-cta">Trang chính</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">WELCOME</div>
+    <h1>Ba chủ đề nổi bật:<br /><span>Khoa học, Du lịch, Ẩm thực</span></h1>
+    <p>Bộ sưu tập bài viết có hình minh họa, thiết kế tiện đại, hiển thị tốt trên mọi thiết bị.</p>
+    <div class="hero-badges">
+      <span class="badge">Responsive</span>
+      <span class="badge">Static Hosting</span>
+      <span class="badge">Nginx Alias</span>
+    </div>
+    <a href="#categories" class="btn-primary">Đọc ngay</a>
+  </div>
+  <div class="hero-image">
+    <span class="hero-image-placeholder">🔬</span>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="section" id="categories">
+  <h2 class="section-title">Danh mục</h2>
+  <p class="section-sub">Chọn chủ đề bạn thích để bắt đầu đọc.</p>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-thumb science">🔬</div>
+      <div class="cat-body">
+        <span class="cat-tag tag-science">Khoa học</span>
+        <h3>Khoa học – Tư duy &amp; Thử nghiệm</h3>
+        <p>Cách đặt câu hỏi, thực hành khoa học và ứng dụng sức đặt sáng.</p>
+        <div class="cat-links">
+          <a href="blog/blog1.html">Đọc ngay</a>
+          <a href="blog/blog1.html">Tìm hiểu</a>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-thumb travel">✈️</div>
+      <div class="cat-body">
+        <span class="cat-tag tag-travel">Du lịch</span>
+        <h3>Du lịch – Hành trình &amp; Trải nghiệm</h3>
+        <p>Lịch trình 3–5 ngày, checklist đồ đọc, mẹo định phí vàng &amp; an toàn di chuyển.</p>
+        <div class="cat-links">
+          <a href="blog/blog2.html">Đọc ngay</a>
+          <a href="blog/blog2.html">Tìm hiểu</a>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-thumb food">🍜</div>
+      <div class="cat-body">
+        <span class="cat-tag tag-food">Ẩm thực</span>
+        <h3>Ẩm thực – Hương vị &amp; Câu chuyện</h3>
+        <p>Công thức nhanh, bí quyết nêm nếm và câu chuyện phía sau món ăn Việt.</p>
+        <div class="cat-links">
+          <a href="blog/blog3.html">Đọc ngay</a>
+          <a href="blog/blog3.html">Tìm hiểu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED POSTS -->
+<div class="section" id="posts" style="background: var(--sand); border-radius: 24px; max-width: 100%; padding: 64px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 class="section-title">Bài viết nổi bật</h2>
+    <p class="section-sub">Những bài được đọc nhiều nhất tuần này.</p>
+    <div class="posts-grid">
+      <div class="post-card">
+        <div class="post-thumb p1">🧪</div>
+        <div class="post-body">
+          <div class="post-meta">🔬 Khoa học · 5 phút đọc</div>
+          <h3>Tư duy phản biện trong thế kỷ 21</h3>
+          <p>Hướng dẫn rèn luyện tư duy logic, cách đặt câu hỏi đúng và tránh bẫy thông tin sai lệch trong kỷ nguyên số.</p>
+          <a href="blog/blog1.html" class="read-more">Đọc tiếp →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-thumb p2">🗺️</div>
+        <div class="post-body">
+          <div class="post-meta">✈️ Du lịch · 7 phút đọc</div>
+          <h3>Hành trình Đà Nẵng – Hội An 3 ngày</h3>
+          <p>Lịch trình chi tiết, các địa điểm không thể bỏ qua và mẹo tiết kiệm chi phí cho chuyến đi hoàn hảo.</p>
+          <a href="blog/blog2.html" class="read-more">Đọc tiếp →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-thumb p3">🍲</div>
+        <div class="post-body">
+          <div class="post-meta">🍜 Ẩm thực · 4 phút đọc</div>
+          <h3>Bí quyết nấu phở bò chuẩn vị Hà Nội</h3>
+          <p>Từ cách chọn xương, ninh nước dùng đến cách trình bày tô phở thơm ngon đúng điệu Hà thành.</p>
+          <a href="blog/blog3.html" class="read-more">Đọc tiếp →</a>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-thumb p1">🌌</div>
+        <div class="post-body">
+          <div class="post-meta">🔬 Khoa học · 6 phút đọc</div>
+          <h3>Vũ trụ và những điều chưa biết</h3>
+          <p>Khám phá các lý thuyết hiện đại về vũ trụ: hố đen, vật chất tối, và giới hạn của khoa học ngày nay.</p>
+          <a href="blog/blog1.html" class="read-more">Đọc tiếp →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>MyMiniCloud Blog</span> · Được phục vụ bởi Nginx Static Hosting · Dự án MiniCloud Lab</p>
+</footer>
+</body>
+</html>
